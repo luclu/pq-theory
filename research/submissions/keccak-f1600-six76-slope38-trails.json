@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: six-state Keccak-f[1600] differential trails weigh at least 76 (up from 74) and 3k-state trails weigh at least 38k (24r >= 304)",
+  "claim": "Selected theorem Six76.keccak_f1600_six76_slope38_trails, stated directly over pinned EthLib.Cryptography.Hash.Keccak (round, lambda, State, State.bit, bitIndex, ROUNDS, State.zero) with zero self-definitions in the statement: (1) for any round indices r, s, t, u, v and any nonzero state a with five witnessed round transitions a -> b -> c -> d -> e -> f, the six-state restriction weight satisfies 76 <= wt a + wt b + wt c + wt d + wt e + wt f; (2) for every k >= 2 and any nonzero 3k-state trail, 38 * k <= sum_{i < 3k} wt (a i) (giving 6 states >= 76, 9 states >= 114, 12 states >= 152, ..., 24 states >= 304). New proof steps raise the light-triple classification of PR #493 (Six74) from budget <= 36 to budget <= 37 across all four column-parity classes while keeping the exact same 7-core list allCores: (1) KN at budget 37 (classify_KN37): extends the one-slice spread and multi-slice kernel-to-nonkernel search from 36 to 37 (one_slice37, no_multi37), showing every budget-37 KN triple still forces the exact src55 core. (2) NN at budget 37 (classify_NN37): derives 2 * R b + odds c + 2 * extras c <= 16 from wWindow, totalNcharge, and hamming_bound, closing all budget-37 nonkernel-to-nonkernel pairs via nn_beam_0123, nn_ex1_3, nn_ex1_5, and two2_lt5. (3) KK at budget 37 (classify_KK37): closes the new |c| = 6, R(lam c) = 3, wt(lam c) = 8 class (no_kernel6_r3_wt8, uncovered-row kernel-b preimage check) and |c| = 8, R(lam c) = 3, wt(lam c) = 9 class (no_kernel8_r3_wt9), preserving the coreList classification. (4) NK at budget 37 (classify_NK37): closes wt(lam c) = 9 (nk_wt9_false, exact 0/1/2-window slice enumeration), R(lam c) = 2 (r2_origins_spread, shift-invariant 4-origin arc spread), R(lam c) = 3 (wide3_37, tab3_37), and R(lam c) = 4 (tab4_3_wt8 with slice_rt_ge_minRT DP lower bound, tab4_ex1, tab4_wt9_012, tab4_wt9_0123, tab4_wt9_ex1). Combining light37 with PR #493 left_junction, right_junction, tripleLB, and KNBench.keccak_f1600_six_round_weight74 (for the >= 40 first-triple branch of nine114_state) proves six76_state, nine114_state (114), and slope38_state (38k for all k >= 2).",
+  "novelty": "Checked against all merged pq-theory submissions and open PRs on 2026-12-17. The best credited bounds for six-state and 3k-state Keccak-f[1600] differential trails are 74 and 37k (24r >= 296, Summit T2 flagship PR #493 / Six74), and no open PR improves either 6-state >= 74 or the 3k-state asymptotic slope 37. Pushing the light-triple threshold from 36 to 37 eliminates the entire weight-37 frontier across KN, NN, KK, and NK simultaneously — requiring new structural and kernel-checked exclusions for |c|=6/wt=8 and |c|=8/wt=9 kernel states, wt(lam c)=9 and wt(lam b)=9 nonkernel-to-kernel states, and exact minRT slice-DP lower bounds at R(lam c)=4 — while proving that no new light core appears beyond PR #493's allCores, thereby raising 6-state from 74 to 76, 9-state from 111 to 114, and every 3k-state bound from 37k to 38k (24r from 296 to 304).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Closest prior art and declared dependency (credited Six74): classifies light triples at budget <= 36 (KN/NN/KK/NK -> allCores) and proves 6-state weight >= 74 and 3k-state >= 37k (via PR #92 and PR #140 in its closure). We raise the light-triple threshold to <= 37 across all four parity classes, proving 6-state >= 76, 9-state >= 114, and 3k-state >= 38k for all k >= 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/966",
+      "relationship": "Credited Res52: extends PR #493's 37k law to residue classes 37k + 7 and 37k + 15 while keeping slope 37. Our work raises the 3k-state slope itself from 37 to 38."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche (FSE 2012): introduces Keccak column-parity kernel, chi restriction weight, and multi-round trail propagation bounds."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): tree-search differential trail bounds for Keccak-f[1600] reach 92 for 6 rounds (unverified C++ search); this submission advances the fully machine-checked Lean 4 frontier on EthLib from 74 to 76 and slope 37 to 38."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Introduces Keccak column-parity kernel, chi row restriction weight, and trail lower bounds formalized here.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549)."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Establishes stronger tree-search bounds for Keccak-f[1600] differential trails; this work advances the fully kernel-checked Lean 4 frontier.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "The budget-37 light-triple classification across all four parity classes (classify_KN37, classify_NN37 via 2*R b + odds c + 2*extras c <= 16, classify_KK37 via no_kernel6_r3_wt8 and no_kernel8_r3_wt9, and classify_NK37 via nk_wt9_false, r2_origins_spread, wide3_37/tab3_37, and tab4_3_wt8+minRT/tab4_ex1/tab4_wt9_*), preserving PR #493's allCores and yielding 6r >= 76, 9r >= 114, and 3k >= 38k, was derived and machine-checked in Lean 4 on top of PR #493's closure."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-six76-slope38-trails.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-six76-slope38-trails.json --lean under Policy v7. Selected theorem Six76.keccak_f1600_six76_slope38_trails with single dependency pr-493-7821c862bc7b-8b0e4b393e76 (closure: PRs #92, #140, #493). Locally compiled against the cached PR #493 closure with lean --trust=0 -DwarningAsError=true -DmaxHeartbeats=2000000 in 382s (0 warnings, 0 sorry, axioms [propext, Classical.choice, Quot.sound]), passed leanchecker in 324s, exported cleanly via leanexport (111.4 MB / 402.7 MB cap, 2.04M / 6.0M nodes), passed export.py semantics (21,506 / 32,768 B) and proof_references (hit KNBench.keccak_f1600_six_round_weight74 in 130 refs), and passed IntakeProbe (8 EthLib target decls, 0/1 fallen, 0 self-defs, truncated: false)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 is referenced in the reduced proof term (used in the >= 40 first-triple branch of nine114_state). PR #493 provides the bit/slice/row/chi/parity algebra, left_junction, right_junction, tripleLB, allCores, coreList, src55, SliceLB, and NK definitions, with PR #92 (wWindow, totalNcharge, hamming_bound) and PR #140 (Trail20/Four37 laneWeight_eq) in its transitive closure.",
+      "importance": "Essential: provides the Keccak trail algebra, junction lower bounds (left_junction/right_junction), tripleLB, PR #92/#140 foundations, and the 6-state weight 74 theorem used directly in nine114_state."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Six76 (classify_KN37, classify_NN37, classify_KK37 with no_kernel6_r3_wt8 and no_kernel8_r3_wt9, classify_NK37 with nk_wt9_false, r2_origins_spread, wide3_37/tab3_37, slice_rt_ge_minRT, tab4_3_wt8/tab4_ex1/tab4_wt9_*, light37, six76_state, nine114_state, slope38_state, and keccak_f1600_six76_slope38_trails) in Lean 4 on top of PR #493's closure."
+  },
+  "limitations": "Raises the machine-checked Keccak-f[1600] differential trail frontier from 6 states >= 74 and 3k states >= 37k (PR #493) to 6 states >= 76, 9 states >= 114, and 3k states >= 38k for all k >= 2 (24r >= 304). Unverified tree-search bounds (Mella-Daemen-Van Assche, ToSC 2017) reach 92 for 6 rounds. Pushing the light-triple threshold to 38 would require classifying additional cores beyond allCores. Applies to individual differential trails with independent round witnesses."
+}
