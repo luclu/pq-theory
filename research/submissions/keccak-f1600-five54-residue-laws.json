@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: five-state Keccak-f[1600] differential trails weigh at least 54 (up from 52) and (3k+2)-state trails weigh at least 37k+17 (up from 37k+15)",
+  "claim": "Selected theorem Res54.keccak_f1600_five54_residue_laws, stated directly over pinned EthLib.Cryptography.Hash.Keccak (round, lambda, State, State.bit, bitIndex, ROUNDS, State.zero) with zero self-definitions in the statement: (1) for any round indices r, s, t, u and any nonzero state a with witnessed round transitions a -> b -> c -> d -> e, the five-state restriction weight satisfies 54 <= wt a + wt b + wt c + wt d + wt e; (2) for every k >= 1 and any nonzero (3k + 2)-state trail, 37 * k + 17 <= sum_{i < 3k + 2} wt (a i) (giving 5 states >= 54, 8 states >= 91, 11 states >= 128, ...). New proof steps: (1) Exact cyclic 5x64 theta parity inverse (K0, E0, invParB_thetaPar, thetaD_eq_bxorSum_rows, affSlices_eq_vaff_list) verified by XOR linearity over Fin 5 x Fin 64 and SWAR 64-bit popcount (pop64_eq): every active row of lambda y contributes a shifted E0-sum vector to thetaD y. (2) Pigeonhole affected-slice charging (five_aff_le_nrows_add_hw, wt_prev_of_aff): 2 * (5 * affSlices y - stateHW (lambda y)) <= wt x. (3) Complete 3-state tail dichotomy (tail3_17): for every 3-state trail x -> y -> z (x != 0), either 17 <= wt y + wt z or 47 <= wt x + wt y + wt z. Outside the CP kernel, win22 gives 22 <= wt y + wt z. Inside the CP kernel: >= 3 active slices force nrows z >= 6 (12 <= wt y) and stateHW (lambda z) >= 6 (5 <= wt z via four_hw_le_five_wt); 1 active slice gives wt z = 2 * |z| (by slice_separate), closing |z| >= 4 via k38 + left4 (38 + 4 + 8 = 50) and |z| = 2 via chi_pre1_spec + check1_ok (4,050 cases, affSlices y >= 13, wt x >= 110); 2 active slices with |z| >= 6 give 8 <= wt y and max(2*n1 + n2, n1 + 2*n2) >= 10 <= wt z (two_slices_hw6_bound); 2 active slices with |z| = 4 (two_slices_hw4_bound) are closed in three subcases: wt z = 6 and wt y <= 10 (check3_ok: affSlices y >= 40, wt x >= 360), wt y = 8 and 7 <= wt z (checkWt8_0..4, 80,000 cases: affSlices y >= 4 with |lambda y| = 4, wt x >= 32, total >= 47), and wt z = 7 and wt y = 9 (check4_0..4, 12,768 cases: affSlices y >= 15, wt x >= 110). Combining tail3_17 with light42, pair8, and law3k (PR #493) proves five54 and lawB54.",
+  "novelty": "Checked against all merged pq-theory submissions and open PRs on 2026-12-17. The best credited bounds for five-state and (3k + 2)-state Keccak-f[1600] differential trails are 52 and 37k + 15 (PR #966 / Res52, using tail2_15: either wt y + wt z >= 15 or wt x + wt y + wt z >= 46), and no open PR claims >= 54 or >= 37k + 17. Pushing the 3-state tail dichotomy from (15, 46) to (17, 47) requires ruling out the exact weight-15 and weight-16 two-slice kernel tails (wt y = 8..10, wt z = 6..8) as well as the 1-slice 2-bit kernel tail, where purely slice-counting arguments stop at 15. Formalizing the exact 5x64 theta-parity inverse kernel E0 together with a verified SWAR 64-bit popcount allows kernel-checked exact affected-slice lower bounds across all 97,000+ tight two-slice configurations in ~21s of Lean kernel time.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/966",
+      "relationship": "Closest prior art (credited Res52): proves five states >= 52, (3k+1)-state >= 37k+7 (k >= 2), and (3k+2)-state >= 37k+15 (k >= 1) on PR #493's closure. We raise the five-state bound from 52 to 54 and the entire (3k+2)-state residue law from 37k+15 to 37k+17."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Declared dependency (Six74): provides the light-triple classification (light, left_junction, right_junction, tripleLB) and 6-round bound 74, together with PR #92 (wWindow) and PR #140 (Trail20/Four37) in its closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/420",
+      "relationship": "Introduces S19 / s19 / k38 (outside the CP kernel with lambda in one slice forces >= 19 active rows), reused here with attribution for the 1-slice |z| >= 4 branch."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche (FSE 2012): introduces Keccak column-parity kernel, chi restriction weight, and theta inverse propagation analysis."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): computer-search bounds for Keccak differential trails are stronger than 54; this submission advances the fully machine-checked Lean frontier on EthLib."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Introduces the Keccak column-parity kernel, chi row restriction weight, and theta inverse propagation formalized here.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549)."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Establishes stronger tree-search bounds for Keccak differential trails; our Lean proof advances the fully kernel-checked frontier.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "The exact 5x64 cyclic theta parity inverse E0 with verified SWAR 64-bit popcount, the pigeonhole affected-slice charging bound 2 * (5 * affSlices y - |lambda y|) <= wt x, and the complete 3-state tail dichotomy (17 <= wt y + wt z or 47 <= wt x + wt y + wt z) were derived and verified in Lean 4 on top of PR #493's light-triple closure."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-five54-residue-laws.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-five54-residue-laws.json --lean under Policy v7. Selected theorem Res54.keccak_f1600_five54_residue_laws with single dependency pr-493-7821c862bc7b-8b0e4b393e76 (closure: PRs #92, #140, #493). Locally compiled against the cached PR #493 closure with lean --trust=0 -DwarningAsError=true -DmaxHeartbeats=2000000 in 43.6s (0 warnings, 0 sorry, axioms [propext, Classical.choice, Quot.sound]), passed leanchecker in 37.7s, passed IntakeProbe (8 EthLib target decls, 0/1 fallen, 0 self-defs in statement, truncated: false), and verified KNBench.keccak_f1600_six_round_weight74 in the proof body."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 is referenced in the final proof term and used directly in sixState / law3k. PR #493 provides light with NK.closed, left_junction, right_junction, tripleLB, and stepLane for light42, nine, and law3k; PR #92 wWindow and PR #140 Trail20/Four37 theta and slice lemmas are used through its closure.",
+      "importance": "Essential: provides the 6-state weight 74 / 3k-state weight 37k law, the light-triple engine (<= 36 -> next >= 42), and the transitive Keccak bit/theta/slice foundations."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Res54 (K0/E0 cyclic theta parity inverse, SWAR pop64_eq, affSlices_eq_vaff_list, five_aff_le_nrows_add_hw, wt_prev_of_aff, chi_pre1_spec, check1/checkWt8/check3/check4, one_slice_bound, three_slices_bound, two_slices_hw6_bound, two_slices_hw4_bound, tail3_17, five54, lawB54) in Lean 4 on top of PR #493's closure; reused credited CC0-1.0/MIT/Apache-2.0 helpers few5/out_bit (PR #292), S19/s19/k38 (PR #420), and after42/before42/nine/law3k/triple/light42/k6/left4/right4/win22 (PR #966) with attribution."
+  },
+  "limitations": "Raises the five-state bound (52 -> 54) and the (3k+2)-state residue law (37k+15 -> 37k+17 for all k >= 1); the (3k+1)-state law remains 37k+7 (PR #966) because non-kernel wt = 6 allows wt v + wt w = 22 (22 + 22 = 44 = 37 + 7), and 3k-state trails remain 37k (PR #493). At wt y + wt z = 17, 2-slice kernel tails with wt y = 10, wt z = 7 or 3-slice kernel tails (12 + 5 = 17) are not ruled out here. Applies to individual differential trails with independent round witnesses."
+}
