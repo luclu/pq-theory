@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every four-state Keccak-f[1600] differential trail has weight at least 43 (up from 42): parity-plane classification and two-row weight gap",
+  "claim": "Selected theorem Four43.keccak_f1600_four_state_weight43, stated directly over pinned EthLib.Cryptography.Hash.Keccak (round, lambda, State, State.bit, bitIndex, ROUNDS, State.zero) with zero self-definitions in the statement: for any round indices r, s, t and any nonzero state a with witnessed round transitions a -> b -> c -> d, the four-state restriction weight satisfies 43 <= wt a + wt b + wt c + wt d. New proof steps: (1) charge32 generalizes PR #140 charge26 / PR #862 charge36 to four affected slices with stateHW (lambda d) <= 4, giving 32 <= wt c and closing every non-kernel last state of weight 4 or 5 that affects >= 4 slices (8 + 32 + 4 = 44). (2) parity_block_params, q_profile_of_block, checkPattern_all, and unique_pattern_nrows14 classify every non-kernel parity plane with affSlices d <= 3 and qCount (theta d) <= 4: some slice must be even (parity_ex_even), odd slices form a single contiguous cyclic interval of length 1 <= m <= 5 with at most one internal affected slice (parity_single_block), and an exhaustive 5-bit kernel check over all 9,765 configurations (checkPattern_all) shows none has qCount <= 2, none with qCount = 4 permits three bits to collide into one row under pi o rho, and a unique configuration up to z-translation (m = 2, k = 1, P(z0) = {0, 4}, P(z0 + 1) = {3}) permits two of three odd columns to collide into one row; that configuration directly forces 5 + 5 + 4 = 14 active rows in d (28 <= wt c). (3) To rule out wt a + wt b + wt c = 37 with nrows d >= 14 and wt d = 5: wt a + wt b <= 9 and wt c <= 29; by win22 (PR #92 wWindow), b lies in the CP kernel with wt b <= 5, so peer_slice and slice_separate force lambda b (and hence c) to have exactly two active rows in two distinct slices (kernel_wt5_twoRowsDiffSlice); any state c supported on two rows in two distinct slices satisfies |theta c| = 12 or 19 <= |theta c| (twoRowsDiffSlice_hw), contradicting 14 <= nrows (lambda c) <= |lambda c| <= 2 * wt c - 3 * nrows (lambda c) <= 16 (hw_add_three_nrows_le). One-slice kernel and one-slice non-kernel last states are closed by s19 / k38 (2 + 38 + 4 + 4 = 48 and 8 + 38 + 2 = 48), two-slice kernel last states by k6 (37 + 6 = 43), and light triples by PR #493 light42 (32 + 42 = 74).",
+  "novelty": "Checked against all merged pq-theory submissions and open PRs on 2026-12-17. The best credited four-state Keccak-f[1600] differential trail bound is 42 (PR #862 / Four42), and no open PR claims four states above 42. Reaching 43 on PR #493's closure requires closing the tight weight-5 non-kernel branch (where heavy triple 37 + wt d = 5 stops at 42) as well as the tight weight-<=3 and one-slice kernel branches (42 -> 48 via s19 / k38). The new parity-plane classification (affSlices <= 3, qCount <= 4) proves cleanly without 1600x1600 inverse-matrix brute force that every non-kernel weight-5 state either affects >= 4 slices (wt c >= 32) or hits a unique 3-slice parity pattern forcing 14 active rows (wt c >= 28), and the new two-distinct-slice row weight gap (|theta c| not in 13..18) combined with the exact row inequality |lambda c| + 3 * nrows (lambda c) <= 2 * wt c excludes wt a + wt b + wt c = 37 in a short structural proof.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Direct declared dependency: credited six-state bound 74 (Six74). KNBench.keccak_f1600_six_round_weight74 appears in the final proof term, and light with NK.closed, left_junction, tripleLB, and stepLane close the light-triple branch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Transitive dependency through PR #493: supplies KeccakTrail shiftZ lemmas, laneWeight, minRows, and wWindow (used for win22)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Transitive dependency through PR #493: supplies Trail20 / Four37 bit_theta, bit_pi_rho_equiv, bit_lam, slice_separate, on_transport, peer_slice, kernel_left4, kernel_right4, q_par, thetaD_par, and round_rows."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/862",
+      "relationship": "Closest prior result: credited four-state bound 42 (Four42), which left heavy triple 37 + wt d = 5 tight at 42. This PR raises the four-state bound from 42 to 43."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/966",
+      "relationship": "Credited five-state 52 and residue laws (Res52, CC0-1.0 OR MIT OR Apache-2.0) on PR #493's closure. Not declared as a dependency to keep the closure at PR #493; its s19/k38 (from PR #420), few5/out_bit (from PR #292), and win22 helpers are reused with attribution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/420",
+      "relationship": "Credited five-round bound 46 (CC0-1.0 OR MIT OR Apache-2.0, outside PR #493's closure). Its 19-row one-slice lemma s19 (and k38) are reused with attribution to lift the one-slice branches from 32 to 38."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Credited four-round bound 38 (CC0-1.0 OR MIT OR Apache-2.0, outside PR #493's closure). Its few5 and out_bit helpers are reused with attribution for k6."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): computer-search bounds for Keccak differential trails are much stronger than 43; this submission advances the machine-checked Lean frontier on EthLib."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Introduces the Keccak column-parity kernel, chi row restriction weight, and slice-propagation analysis formalized here.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549)."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Establishes stronger tree-search bounds for Keccak differential trails; our Lean proof advances the fully kernel-checked frontier.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "The structural parity-plane classification (affSlices <= 3, qCount <= 4 -> 9,765 5-bit cases with a unique surviving wt-5 pattern forcing 14 active rows) and the two-distinct-slice row weight gap (|theta c| = 12 or >= 19 vs 14 <= |lambda c| <= 16) were found and verified in Lean 4.36.0 on top of PR #493's light-triple engine."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-four-state-weight-43.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-four-state-weight-43.json --lean under Policy v7 (Lean 4.36.0, six checkers). Selected theorem Four43.keccak_f1600_four_state_weight43 with single dependency pr-493-7821c862bc7b-8b0e4b393e76 (closure: PRs #92, #140, #493). Locally compiled against the cached PR #493 closure with lean --trust=0 -DwarningAsError=true -DmaxHeartbeats=2000000 in 39s (0 warnings, 0 sorry, axioms [propext, Classical.choice, Quot.sound]), passed leanchecker in 28s, passed IntakeProbe (8 EthLib target decls, 0/1 fallen, 0 self-defs in statement), and verified KNBench.keccak_f1600_six_round_weight74 in the proof body."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 is referenced in the final proof term. PR #493 provides light with NK.closed, left_junction, tripleLB, and stepLane for the light-triple branch; PR #92 wWindow and PR #140 Trail20/Four37 theta and slice lemmas are used through its closure.",
+      "importance": "Essential: the light-triple theorem closes every triple of weight <= 36 with wt d >= 42, and the transitive closure supplies the Keccak bit/theta/slice foundations."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Four43 (charge32, parity_ex_even, parity_single_block, parity_block_params, q_profile_of_block, checkPattern_all, unique_pattern_nrows14, wt5_prev28, twoRowsDiffSlice_hw, kernel_wt5_twoRowsDiffSlice, four43) in Lean 4.36.0 on top of PR #493's closure; reused credited CC0-1.0/MIT/Apache-2.0 helpers few5/out_bit (PR #292), S19/s19/k38 (PR #420), and after42/triple/light42/k6/win22 (PR #966) with attribution."
+  },
+  "limitations": "Improves only the four-state bound (42 -> 43); longer trails are already higher via PR #966 (5 states >= 52, 3k+1 >= 37k+7 for k >= 2, 3k+2 >= 37k+15) and PR #493 (6 states >= 74). At weight 43, non-kernel wt d = 6 allows 8-row states d (wt c >= 16), so reaching 44 requires raising the light-triple threshold beyond 36. Applies to individual differential trails with independent round witnesses."
+}
