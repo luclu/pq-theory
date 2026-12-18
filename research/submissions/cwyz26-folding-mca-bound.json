@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Wave 2 milestone cwyz26-folding-mca-bound: CWYZ26 Reed-Solomon folding MCA bound",
+  "claim": "ReedSolomon.foldingMcaError_le (Wave 2 enrolled milestone cwyz26-folding-mca-bound, statement_hash a3f867afe59f50c2ac9ec4c6ca5c3866bf1ebbde8beb2646304acec8a942bb9d). For any finite field F, domain : ι ↪ F, r d : ℕ, η : ℝ with 1 ≤ d, d + r < |ι|, 0 < η < 1 - √((d + r) / |ι|), and 4 / (d / |ι|) ≤ |ι| η^2, the r-round affine-combiner folding MCA error at threshold ⌈(√((d + r) / |ι|) + η) |ι|⌉ satisfies foldingMcaError domain r d ⌈(√((d+r)/|ι|) + η) |ι|⌉ ≤ ENNReal.ofReal (r · (6/(η |F|) + 2^14 |ι|^2 / ((d/|ι|)^3 η^10 |F|^2))). Proved directly over pinned ArkLib@08dd9464 with zero self-definitions in the theorem statement and zero external dependencies.",
+  "novelty": "Closes the T5 Wave 2 enrolled milestone cwyz26-folding-mca-bound directly over ArkLib@08dd9464's AffineCombiner.Folding module. ArkLib@08dd9464 provides the round-by-round union bound foldingMcaError_le_mul, threshold monotonicity interleavedEqualDegreeMcaError_anti_threshold, and single-round explicit bound interleavedEqualDegreeMcaError_le with Johnson list count ℓ₀. We prove the uniform Johnson-count upper bound ℓ₀(d') ≤ 2/η for every intermediate degree d' = d + j + 1 (reducing 4/η + ℓ₀ to 6/η) and combine with monotonicity in d' and threshold A' ≤ A to complete Theorem 5.2 of [CWYZ26].",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean and FoldingRound.lean",
+      "relationship": "Proves the deterministic folding witness recovery, round union bound foldingMcaError_le_mul, and per-round interleavedEqualDegreeMcaError_le with unsimplified Johnson floor ℓ₀; this proof bounds ℓ₀ ≤ 2/η uniformly across all rounds j < r and discharges the final explicit folding MCA theorem."
+    },
+    {
+      "reference": "Chiesa, Weissenberg, Yogev, Zheng (2026), Affine combiners for Reed-Solomon proximity gaps [CWYZ26] Theorem 5.2",
+      "relationship": "Source theorem for multi-round affine-combiner folding MCA error; formalized here machine-checked in Lean 4.36 over ArkLib@08dd9464."
+    }
+  ],
+  "research_direction": "T5 Wave 2: ArkLib@08dd9464 CWYZ26 Reed-Solomon folding MCA bound (cwyz26-folding-mca-bound)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Selected from the Wave 2 enrolled milestones in pq-theory .open-math/open-policy.json and AGENTS.md; verified against open and merged PRs on MuncleUscles/pq-theory and ArkLib@08dd9464."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cwyz26-folding-mca-bound.json",
+    "reproduce": "Run pnp check research/submissions/cwyz26-folding-mca-bound.json --lean under pq-theory Wave 2 Policy v7 (ArkLib@08dd9464, Lean 4.36.0). Target ReedSolomon.foldingMcaError_le matches enrolled statement_hash a3f867afe59f50c2ac9ec4c6ca5c3866bf1ebbde8beb2646304acec8a942bb9d with axioms ['Classical.choice', 'Quot.sound', 'propext'] and 0 self-defs in statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formal proof, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet, closing enrolled Wave 2 milestone cwyz26-folding-mca-bound."
+  },
+  "limitations": "Applies in the Johnson regime η < 1 - √((d + r)/|ι|) with domain-size condition 4 / (d/|ι|) ≤ |ι| η^2 and shared loss one per round, matching the exact enrolled milestone signature of CWYZ26 Theorem 5.2."
+}
