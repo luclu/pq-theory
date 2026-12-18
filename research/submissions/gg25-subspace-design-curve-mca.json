@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Wave 2 milestone gg25-subspace-design-curve-mca: subspace-design curve MCA bound",
+  "claim": "CodingTheory.subspace_design_curve_mcaError_le (Wave 2 enrolled milestone gg25-subspace-design-curve-mca, statement_hash 0e553a0d8b3c8e35d378491c8baa2d1827ea8c5bacf590d6dfbae497f84211c4). For any finite field F, finite index type ι, s : ℕ, profile τ : ℕ → ℝ, subspace-design code C ≤ (ι → Fin s → F) satisfying IsSubspaceDesign s τ C, and integers ℓ ≥ 1, t > 0, the mutual correlated agreement error of the degree-ℓ univariate powers generator at radius 1 - τ((ℓ+1)t) - 3/(2t) satisfies mcaError (univariatePowersGenerator F ℓ) C (1 - τ((ℓ+1)t) - 3/(2t)) ≤ ENNReal.ofReal ((ℓ t |ι| + 4 ℓ^2 t^3) / |F|). Proved directly over pinned ArkLib@08dd9464 with zero self-definitions in the theorem statement and zero external dependencies.",
+  "novelty": "Closes the uncontested T5 Wave 2 enrolled milestone gg25-subspace-design-curve-mca (0 open or merged PRs on pq-theory as of 2026-12-18). ArkLib@08dd9464 proves the ℓ = 1 affine-line case (subspace_design_mcaError_le) and the curve-decodability-to-MCA reduction (IsCurveDecodable.mcaError_le), leaving the general degree-ℓ curve pinning, Lagrange curve recovery, and list-decoding amplification open. We prove the complete degree-ℓ curve engine: span finrank bound < (ℓ+1)t, coordinate pinning induction, Lagrange basis interpolation recovering a degree-ℓ codeword curve from ℓ+1 pinned seeds, curve amplification from b = 2ℓt to b' = ℓn+1 (cancelling ℓ in the boosted radius δ·2t/(2t-1)), plus the δ = 0 and C = ⊥ boundary cases.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/SubspaceDesign.lean (subspace_design_mcaError_le)",
+      "relationship": "Proves the ℓ = 1 affine-line special case with error (t n + 4 t^3)/|F|. This proof generalizes the entire pinning, recovery, and boosting pipeline to arbitrary degree-ℓ curves (univariatePowersGenerator F ℓ)."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean (IsCurveDecodable.mcaError_le, card_le_of_curve_roots)",
+      "relationship": "Provides curve root counting and conversion from IsCurveDecodable ℓ C δ a (ℓn+1) to mcaError; this proof constructs the required StrongCurveDecodable certificate."
+    },
+    {
+      "reference": "Goyal and Guruswami (2025), Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes, ePrint 2025/2054 [GG25] Theorem 4.8 & Corollary 4.9",
+      "relationship": "Source theorem for degree-ℓ curve MCA bounds on τ-subspace-design codes; formalized here machine-checked in Lean 4.36 over ArkLib@08dd9464."
+    }
+  ],
+  "research_direction": "T5 Wave 2: ArkLib@08dd9464 subspace-design curve MCA bound (gg25-subspace-design-curve-mca)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Selected from the Wave 2 enrolled milestones in pq-theory .open-math/open-policy.json and AGENTS.md; verified against open and merged PRs on MuncleUscles/pq-theory and ArkLib@08dd9464."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gg25-subspace-design-curve-mca.json",
+    "reproduce": "Run pnp check research/submissions/gg25-subspace-design-curve-mca.json --lean under pq-theory Wave 2 Policy v7 (ArkLib@08dd9464, Lean 4.36.0). Target CodingTheory.subspace_design_curve_mcaError_le matches enrolled statement_hash 0e553a0d8b3c8e35d378491c8baa2d1827ea8c5bacf590d6dfbae497f84211c4 with axioms ['Classical.choice', 'Quot.sound', 'propext'] and 0 self-defs in statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formal proof, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet, closing enrolled Wave 2 milestone gg25-subspace-design-curve-mca."
+  },
+  "limitations": "Holds for any F-linear subspace-design code C ≤ (ι → Fin s → F) at radius 1 - τ((ℓ+1)t) - 3/(2t) for integer ℓ ≥ 1 and t > 0; uses the b' = ℓn + 1 curve decodability threshold rather than the ⌊ℓδn + ℓ⌋ + 1 refinement."
+}
