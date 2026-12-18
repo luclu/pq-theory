@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T1 Wave 2 refutation: QROM and QRPM duplex state-restoration targets fail without group-shape determinism",
+  "claim": "Formally disproves BOTH enrolled Wave 2 Summit T1 duplex state-restoration target statements in VCVio@27feb655+#1547 (`VCVio.Quantum.Oracle.Permutation.DuplexStateRestoration`): (1) `¬ Quantum.q2_duplex_state_restoration_qrom_target.{v, w}` (`qrom-duplex-state-restoration`, enrolled statement_hash 42eef4e70cf63abe8ee07036e93bdde98cb12ce446d1a321b5bb2cac5bad093d) and (2) `¬ Quantum.q2_duplex_state_restoration_target.{v, w}` (`qrpm-duplex-state-restoration`, enrolled statement_hash 1b3a9f146df74006c95b90091e63564834cd68268c609b9be42c54c216331643), for all universe levels v, w. For any claimed universal constants c₁, c₂, c₃ > 0, there exist explicit parameters (m, D) and a valid `DuplexGrindingProtocol` over `S = ZMod 2 × (ZMod M × ZMod D)` (M = C(2m, m), k = 2m + 1, absorbMax = 1, chainLen = 1, epsStar = 1/M, minChalSize = M) together with a classical `(3m + 2)`-query forward-only adversary achieving exact state-restoration advantage 1 in both `qromSpec S S` and `qrpmSpec S`, while both `qromStateRestorationError` and `stateRestorationError` are strictly less than 1. Proved with zero self-definitions in the theorem statement (`baselineOnlyStatement: true`) and zero external dependencies.",
+  "novelty": "Resolves the soundness of the two highest-bounty Wave 2 Summit T1 enrolled targets on `pq-theory` (`qrom-duplex-state-restoration` and `qrpm-duplex-state-restoration`, 0 open PRs as of 2026-12-18) by machine-checked Lean 4 refutation. While `VCVio`'s `DuplexSplitDatabase.lean` noted that §7.8 Claim 2 needs an extra `GroupShapeDetermined` assumption (because a group's start block can also be read as an extra absorb block of a longer group), it remained open whether the standalone Q2 target statements in `DuplexStateRestoration.lean` were still true as stated. We prove they are false: setting `absorbGroup _ _ false _ = ([], 1)` and `absorbGroup _ _ true _ = ([1], 1)` satisfies `startRate_ne_zero`, `absorbGroup_injective`, and `absorbGroup_length_le 1`, yet all `M = C(2m, m)` weight-m prefix histories of length 2m collide on the exact same capacity state `capIter π (3m)` and query the same single point `π (1, capIter π (3m))`. Partitioning `Chal = ZMod M` across those M histories gives `IsRBREscapeBounded (1/M)` while a `(3m + 2)`-query classical forward adversary recovers the unique winning history with probability 1 for every function f and every permutation φ.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/Oracle/Permutation/DuplexStateRestoration.lean",
+      "relationship": "Defines DuplexGrindingProtocol, IsRBREscapeBounded, qromStateRestorationAdvantage, stateRestorationAdvantage, qromStateRestorationError, stateRestorationError, and states the two open Q2 targets refuted here."
+    },
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/Oracle/Permutation/DuplexSplitDatabase.lean",
+      "relationship": "Observes that Claim 2 (Pfx.eqv_of_endInput_eq) of Naraghi §7.8 requires GroupShapeDetermined; our theorem shows that without this condition (or prefix-free/domain-separated group absorption), the full Q2 state-restoration bounds fail exponentially in k."
+    },
+    {
+      "reference": "Aria Naraghi, Post-quantum soundness of leanVM (ethresear.ch/t/26382; leanvm-pq-soundness §7.6–7.8) and Chiesa, Di, Hu, Zheng (ePrint 2025/2166, §6)",
+      "relationship": "Source literature formulating the Q2 duplex-sponge state-restoration theorem for leanVM; real leanVM encodings domain-separate absorption shapes, which DuplexGrindingProtocol omitted."
+    }
+  ],
+  "research_direction": "T1 Wave 2: Formal refutation of QROM & QRPM Q2 duplex state-restoration targets due to missing group-shape determinism",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Discovered while auditing the Wave 2 enrolled Summit T1 targets in pq-theory .open-math/open-policy.json and VCVio@27feb655+#1547 DuplexStateRestoration.lean / DuplexSplitDatabase.lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/q2-duplex-state-restoration-refutation.json",
+    "reproduce": "Run pnp check research/submissions/q2-duplex-state-restoration-refutation.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655+#1547, Lean 4.36.0). Theorem q2_duplex_state_restoration_qrom_and_qrpm_false has statement_hash 7ed0cfc9118e693a15c6bec46de6c92cd73ae6e64ed8a63c165f9590f2e02305, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The counterexample construction, Lean 4 formal refutation, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Refutes the enrolled standalone statements in VCVio#1547 as currently specified without GroupShapeDetermined (or prefix-free / domain-separated absorbGroup encodings). It does not break leanVM's actual duplex transcript, which uses fixed per-round absorption lengths / domain separation; repairing DuplexGrindingProtocol with GroupShapeDetermined is needed to restore a provable Q2 statement."
+}
