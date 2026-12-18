@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T1 Wave 2 refutation: QROM and QRPM shape-dependent Merkle multi-extractability targets fail without IV-extractor stability",
+  "claim": "Formally disproves BOTH enrolled Wave 2 Summit T1 shape-dependent Merkle multi-extractability targets in VCVio@27feb655+#1547 (`VCVio.Quantum.VC.Merkle.SharedMultiExtractable` and `VCVio.Quantum.VC.Merkle.PermMultiExtractable`): (1) `¬ SharedMerkle.shared_isMultiExtractableWith.{v, w}` (`qrom-shared-merkle-multi-extractable`, enrolled statement_hash e97f91f726bf2a05151a0cad57da35b01b86a82f373ce4b4b7e6a4db319fa2c6) and (2) `¬ PermMerkle.perm_merkle_multiExtractable_target.{v, w}` (`qrpm-perm-merkle-multi-extractable`, enrolled statement_hash 91f1e7c6f8beddd3beddeef1b66fbb51bd1f3f643058601e0fa8eb3a322b5ed9), for all universe levels v, w. For `k = 2`, `plainLen = 0`, `dmax = 0`, `kc = 2`, `Digest = ZMod (N + 1)`, `S = Digest × Digest`, `dig = Prod.snd`, a genuine depth-0 Merkle IV commitment at round 0, a round-1 depth-0 Merkle tree toggled by `stmt? = some true`, non-vacuous `ivValid`, and `ivExtract _ D = if D x₀ = none then none else some true` satisfy `RoundIVSound` / `PermRoundIVSound` and `_hkc`, yet violate `SharedComBound` and `PermComBound` (read commutation at `t = 0` queries) with exact squared commutator defect `2 * (1 - 1 / (N + 1))` against the claimed `O(kc / (N + 1))` error bounds (`48 / 50 < 1` at `N = 49` for QROM; `2 * c₄ / (N + 1) < 1` for `N = max 2 (⌈2 * c₄⌉ + 1)` for QRPM). Proved with zero self-definitions in the theorem statement (`baselineOnlyStatement: true`) and zero external dependencies.",
+  "novelty": "Resolves the soundness of BOTH Wave 2 Summit T1 shape-dependent Merkle multi-extractability enrolled targets on `pq-theory` (`qrom-shared-merkle-multi-extractable` and `qrpm-perm-merkle-multi-extractable`, 0 open PRs as of 2026-12-18) by machine-checked Lean 4 refutation. `RoundShapeRule` and `PermRoundShapeRule` only constrain `ivExtract` via `RoundIVSound` / `PermRoundIVSound`, which checks agreement exclusively on collision-free databases where position 0 already has a valid Merkle opening, and impose no database-stability / small-instability hypothesis on `ivExtract` for non-accepting databases. We establish a general exact trace identity for orthogonal read projectors `M` (`Mᴴ = M`, `M² = M`), `tr((J U - U J)(|v₀, s₀⟩⟨v₀, s₀|)(J U - U J)ᴴ).re = 2 * ((M s₀ s₀).re - ‖M s₀ s₀‖²)`, and evaluate it for `sharedReadProjector` and `cmDigestReadProjector` on the empty database at `t = 0` queries to obtain exact squared commutator error `2 * (1 - 1 / |Digest|)` approaching `2`, breaking `sharedMerkleErrors.com 0` and `permMerkleErrors.com 0` for all universal constants `c₁, c₂, c₃, c₄, cCap > 0`.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/VC/Merkle/SharedMultiExtractable.lean",
+      "relationship": "Defines RoundShapeRule, RoundIVSound, multiExtract, sharedMerkleErrors, and states the open QROM target SharedMerkle.shared_isMultiExtractableWith refuted here."
+    },
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/VC/Merkle/PermMultiExtractable.lean",
+      "relationship": "Defines PermRoundShapeRule, PermRoundIVSound, permMerkleMultiExtract, cmDigestReadProjector, permMerkleErrors, and states the open QRPM target PermMerkle.perm_merkle_multiExtractable_target refuted here."
+    },
+    {
+      "reference": "Aria Naraghi, Post-quantum soundness of leanVM (ethresear.ch/t/26382; leanvm-pq-soundness Lemma O4 and §7.5(b)) and Chiesa, Di, Hu, Zheng (ePrint 2025/2166, §7)",
+      "relationship": "Source literature formulating Lemma O4 and Q1(b); real Merkle/sponge IV extractors only change output when a newly recorded entry hits the target root digest (instability O(1/|Digest|)), a hypothesis missing from RoundShapeRule and PermRoundShapeRule."
+    }
+  ],
+  "research_direction": "T1 Wave 2: Formal refutation of QROM & QRPM shape-dependent Merkle multi-extractability targets due to unconstrained ivExtract stability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Discovered while auditing the Wave 2 enrolled Summit T1 targets in pq-theory .open-math/open-policy.json and VCVio@27feb655+#1547 SharedMultiExtractable.lean / PermMultiExtractable.lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-multi-extractable-qrom-qrpm-refutation.json",
+    "reproduce": "Run pnp check research/submissions/merkle-multi-extractable-qrom-qrpm-refutation.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655+#1547, Lean 4.36.0). Theorem merkle_multi_extractable_qrom_and_qrpm_false has statement_hash 9a35f17539566f472250979cea308d8fdcb88ab1f0096ebb9dd834f9ed22d125, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The counterexample construction, Lean 4 formal refutation, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Refutes the enrolled standalone statements in VCVio#1547 as currently specified without a database-stability or small-instability hypothesis on RoundShapeRule.ivExtract / PermRoundShapeRule.ivExtract. It does not break leanVM's actual statement-IV extractor (which only changes on a digest hit matching cm₀.2); adding an instability / root-matching bound on ivExtract is needed to restore provable O4 and Q1(b) statements."
+}
