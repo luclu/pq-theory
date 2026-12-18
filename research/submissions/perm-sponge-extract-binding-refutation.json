@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "Summit T1 Wave 2 refutation: QRPM permutation-sponge extractable binding fails in two classical inverse queries",
+  "claim": "Formally disproves the enrolled Wave 2 Summit T1 QRPM permutation-sponge extractable-binding target `PermMerkle.perm_sponge_extract_binding_target.{v, w}` (`qrpm-perm-sponge-extract-binding`, enrolled statement_hash df9a15c37a7f6c560a12485c53820b542c98b547b8c86b1c11817d70c60ad087) in VCVio@27feb655+#1547 (`VCVio.Quantum.VC.Merkle.PermMultiExtractable`) for all universe levels v, w. In Part 2 (`permMixedSpongeRuntime`), `spongeExtractBlocks` selects the terminal preimage via `spongePickPre (fun z => ∃ y, D.1 z = some y ∧ dig y = rt)`, ignoring the queried initial state `init` (capacity match / valid chain back to `init`). For `Rate = ZMod 2`, `Cap = Digest = ZMod N` (`N ≥ 16`), `S = Rate × Cap`, `Lmax = 1`, `split = Equiv.refl _`, `dig = Prod.snd`, and `Z = ZMod 4`, a classical 2-query adversary making two `.inverse` basis queries on `y₀ = (0, 0)` and `y₁ = (1, 0)` (both hashing to digest `0`) receives distinct `x₀ ≠ x₁` and selects the entry `x_other ∈ {x₀, x₁}` NOT chosen by `spongePickPre` on `D* = {x₀ ↦ y₀, x₁ ↦ y₁}`, outputting `init = (0, x_other.2)`, `rt = 0`, and 1-block input `[x_other.1]`. Exact evaluation of `cpPermInverse` and `cmReadProjector` gives extraction-failure probability `≥ 9/16` against `permSpongeError (2*N) N N 1 c₁ c₂ 2 < 21/100` for `N = max 16 (⌈320*c₁⌉ + ⌈1280*c₂⌉ + 10^8)`. Proved with zero self-definitions in the statement (`baselineOnlyStatement: true`) and zero external dependencies.",
+  "novelty": "Resolves the soundness of the Wave 2 Summit T1 enrolled target `qrpm-perm-sponge-extract-binding` (`PermMerkle.perm_sponge_extract_binding_target`, 0 open PRs as of 2026-12-18) by machine-checked Lean 4 refutation. Even for single-block sponges (`Lmax = 1`) and a classical `t = 2` inverse-query adversary, `spongeExtractBlocks` fails to condition its `spongePickPre` choice on consistency with `init` (and the capacity chain back to `init`), allowing two inverse queries with the same target digest to defeat extraction with constant probability `≥ 9/16` while passing `permEvalSpongeCheck`. We compute the exact two-step `cpPermInverse` amplitudes and `cmReadProjector` projection on `D* = {x₀ ↦ y₀, x₁ ↦ y₁}` in closed form without approximations, refuting the target for all universal constants `c₁, c₂ > 0`.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/VC/Merkle/PermMultiExtractable.lean",
+      "relationship": "Defines spongeAbsorbBlocks, spongeExtractBlocks, permMixedSpongeRuntime, permEvalSpongeCheck, permSpongeExtractQuery, permSpongeError, and states the open QRPM target PermMerkle.perm_sponge_extract_binding_target refuted here."
+    },
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/Oracle/Permutation/Compressed.lean",
+      "relationship": "Defines the two-sided Carolan–Majenz compressed permutation oracle cpPermOracle (cpPermForward, cpPermInverse, compressPermAt, permFlip) and cm26SimError used in our exact amplitude evaluation."
+    },
+    {
+      "reference": "Aria Naraghi, Post-quantum soundness of leanVM (ethresear.ch/t/26382; leanvm-pq-soundness §7.5(b)) and Carolan–Majenz (arXiv:2609.28469)",
+      "relationship": "Source literature formulating multi-block sponge extraction in the two-sided QRPM; a sound extractor must search for a valid capacity-chained preimage back to `init` (conditioning `spongePickPre` on `spongeExtractAux ... ≠ none`) and also use the quantum-collision scaling `T^3 / Ndig` in Part 1 rather than `T^2 / Ndig`."
+    }
+  ],
+  "research_direction": "T1 Wave 2: Formal refutation of QRPM permutation-sponge extractable binding due to init-agnostic spongeExtractBlocks preimage selection",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Discovered while auditing the Wave 2 enrolled Summit T1 targets in pq-theory .open-math/open-policy.json and VCVio@27feb655+#1547 PermMultiExtractable.lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/perm-sponge-extract-binding-refutation.json",
+    "reproduce": "Run pnp check research/submissions/perm-sponge-extract-binding-refutation.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655+#1547, Lean 4.36.0). Theorem perm_sponge_extract_binding_false has statement_hash 17d6481364eae4e9db5bd547be510c78d07ba6010154f950d3db0c0e5fe85996, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The counterexample construction, Lean 4 formal refutation, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Refutes the enrolled standalone target PermMerkle.perm_sponge_extract_binding_target in VCVio#1547 as currently stated via Part 2 (`permMixedSpongeRuntime`). Conditioning `spongePickPre` in `spongeExtractBlocks` (and `spongeExtractAux`) on existence of a valid capacity chain back to `init` resolves this specific 2-query classical extraction failure (fixing Part 1 additionally requires replacing `T^2 / Ndig` with the quantum collision rate `T^3 / Ndig` or bounding against BHT collisions)."
+}
