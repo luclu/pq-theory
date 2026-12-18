@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Wave 2 milestone qrpm-perm-commutator-bound: non-monotone QRPM permutation commutator bound",
+  "claim": "Quantum.perm_commutator_bound_target (Wave 2 enrolled milestone qrpm-perm-commutator-bound, statement_hash 32402bd55e9322b933a99eb883b87e24ff033794af8136a172cdaa6c0b2406fb). There exist universal constants c₁ = 320/3 > 0 and c₂ = 1 > 0 such that for every finite additive commutative group S, finite auxiliary type Aux, label type ι, direction p : PermutationPort (.forward or .inverse), arbitrary (non-monotone) database labelling π : PermDatabase S → ι, cutoff t < |S|, and label-preserving unitaries W l commuting with truncatedCpPermOracle S p t ⊗ₖ 1_Aux, ‖[Matrix.labelControlled (π ·) W, truncatedCpPermOracle S p t ⊗ₖ 1_Aux]‖² ≤ c₁ * (PermDatabase.instability π t).toReal + permCommutatorSlack c₂ |S| t (in fact holding with zero additive slack: ≤ (320/3) * (PermDatabase.instability π t).toReal). Proved directly over pinned VCVio@27feb655+#1547 with zero self-definitions in the theorem statement and zero external dependencies.",
+  "novelty": "Closes the uncontested T1 Wave 2 enrolled milestone qrpm-perm-commutator-bound (0 open or merged PRs on pq-theory as of 2026-12-18). Carolan-Majenz (arXiv:2609.28469, Lemma 5.2) proves sparsity/commutator bounds only for monotone (UpClosed) database properties, whereas VCVio's CommutatorBound.lean proves the DFMS/CDHZ Theorem 5.4 commutator estimate only for the independent-cell random function compressed oracle Database X Y where nontrivial characters sum to zero over the full output group. Here we conjugate truncatedCpPermOracle S .forward t into the response Fourier basis, decompose into orthogonal blocks indexed by (x, χ, D.erase x) with cell operator permPhaseCell on the unused output subset h.UnusedOut (where the character mean μ satisfies |μ| ≤ 1 without needing full-group cancellation), bound off-diagonal squared row/column sums by 20/|h.UnusedOut|, apply the corner-zero pinching bound to obtain ‖pinch π O_fwd^(t) - O_fwd^(t)‖² ≤ (80/3) * I_perm(π, t), transport to .inverse via permFlip conjugation and PermDatabase.instability_symm, and conclude via l2_opNorm_commutator_labelControlled_le with c₁ = 320/3 and zero slack.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/Oracle/Permutation/{Database,Compressed,Commutator}.lean",
+      "relationship": "Defines PermDatabase, two-sided PermDatabase.instability, compressPermAt, permFlip, cpPermForward/cpPermInverse, truncatedCpPermOracle, and states the open Q1 target Quantum.perm_commutator_bound_target."
+    },
+    {
+      "reference": "VCVio@27feb655+#1547 VCVio/Quantum/Oracle/Compressed/{Phase,CommutatorBound}.lean and QuantumFoundations MatrixMap/{OpNorm,Pinching}.lean",
+      "relationship": "Proves the independent-cell QROM commutator bound using fourierMatrix, l2_opNorm_sq_le_of_corner_eq_zero, and l2_opNorm_commutator_labelControlled_le; this proof generalizes the phase-basis block pinching argument to partial permutation databases with restricted unused output sets and both forward/inverse ports."
+    },
+    {
+      "reference": "Carolan & Majenz (arXiv:2609.28469, Lemma 5.2); Chiesa, Di, Hu, Zheng (ePrint 2025/2166, Theorem 5.4); Aria Naraghi (leanvm-pq-soundness §7.5 Lemma Q1)",
+      "relationship": "Source literature formulating the non-monotone two-sided QRPM commutator bound required for compressed-permutation online extraction."
+    }
+  ],
+  "research_direction": "T1 Wave 2: VCVio#1547 non-monotone two-sided QRPM permutation commutator bound (qrpm-perm-commutator-bound)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Selected from the Wave 2 enrolled milestones in pq-theory .open-math/open-policy.json and AGENTS.md; verified against open and merged PRs on MuncleUscles/pq-theory and VCVio@27feb655+#1547."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-perm-commutator-bound.json",
+    "reproduce": "Run pnp check research/submissions/qrpm-perm-commutator-bound.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655+#1547, Lean 4.36.0). Target Quantum.perm_commutator_bound_target matches enrolled statement_hash 32402bd55e9322b933a99eb883b87e24ff033794af8136a172cdaa6c0b2406fb with axioms ['Classical.choice', 'Quot.sound', 'propext'] and 0 self-defs in statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formal proof, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet, closing enrolled Wave 2 milestone qrpm-perm-commutator-bound."
+  },
+  "limitations": "Uses the pinching constant 80/3 (yielding commutator constant c₁ = 320/3 with zero additive slack, witnessed by c₂ = 1). Tightening c₁ toward the QROM optimal constant 24 via Parrott matrix completion is left for future work."
+}
