@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Wave 2 milestone lxyyz26-frs-curve-mca: folded Reed-Solomon curve MCA bound up to capacity",
+  "claim": "ReedSolomon.Folded.frs_curve_mcaError_le (Wave 2 enrolled milestone lxyyz26-frs-curve-mca, statement_hash 50c48038c2421f4e0e245abe9bf99b3bd24a2df1c8efb346b5c711d34af26f25). For any finite field F, nonempty finite domain emb : ι ↪ F, k s : ℕ, primitive generator ω of F× (orderOf ω = |F| - 1), admissible folding domain with s |ι| < |F|, and integers ℓ ≥ 1, t > 0, s > 4ℓt^2, the mutual correlated agreement error of the degree-ℓ univariate powers generator on the folded Reed-Solomon code frsCode domain k s ω at radius 1 - ρ - 2/t (where ρ = k / (s n), n = |ι|) satisfies mcaError (univariatePowersGenerator F ℓ) (frsCode domain k s ω) (1 - ρ - 2/t) ≤ ENNReal.ofReal ((ℓ n t + 3 ℓ^2 t^3) / |F|). Proved directly over pinned ArkLib@08dd9464 with zero self-definitions in the theorem statement and zero external dependencies.",
+  "novelty": "Closes the uncontested T5 Wave 2 enrolled milestone lxyyz26-frs-curve-mca (0 open or merged PRs on pq-theory as of 2026-12-18). ArkLib@08dd9464 proves the ℓ = 1 affine-line bound frs_mcaError_le and the curve-decodability-to-MCA reduction IsCurveDecodable.mcaError_le, leaving the degree-ℓ curve pinning, Lagrange curve recovery, list-decoding amplification for curves, and folded Reed-Solomon curve-MCA bound open. We prove the general degree-ℓ curve pinning and boosting engine (with b = 2ℓt cancelling ℓ in the boosted list radius and sharp profile domination under s > 4ℓt^2) and instantiate with ArkLib's isSubspaceDesign_frsCode_sharpProfile and subspaceDesign_lambda_le.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Frs.lean (frs_mcaError_le)",
+      "relationship": "Proves the ℓ = 1 affine-line case with error (n t + 3 t^3)/|F| under s > 4 t^2. This proof generalizes pinning, Lagrange curve recovery, profile domination, and list-decoding amplification to arbitrary degree-ℓ curves under s > 4ℓt^2."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean (IsCurveDecodable.mcaError_le, card_le_of_curve_roots)",
+      "relationship": "Supplies curve root counting and conversion from (ℓ, δ, a, ℓn+1)-curve-decodability to mcaError; this proof supplies the StrongCurveDecodable certificate for frsCode."
+    },
+    {
+      "reference": "Li, Xing, Yao, Yuan, Zhu (2026), How to Fold Linear Error-Correcting Codes with Optimal Proximity Gaps [LXYYZ26]; Goyal, Guruswami (2025) [GG25] Cor 4.10",
+      "relationship": "Source results for folded Reed-Solomon proximity gaps along degree-ℓ curves up to capacity; formalized here machine-checked in Lean 4.36 over ArkLib@08dd9464."
+    }
+  ],
+  "research_direction": "T5 Wave 2: ArkLib@08dd9464 folded Reed-Solomon curve MCA bound up to capacity (lxyyz26-frs-curve-mca)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Selected from the Wave 2 enrolled milestones in pq-theory .open-math/open-policy.json and AGENTS.md; verified against open and merged PRs on MuncleUscles/pq-theory and ArkLib@08dd9464."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lxyyz26-frs-curve-mca.json",
+    "reproduce": "Run pnp check research/submissions/lxyyz26-frs-curve-mca.json --lean under pq-theory Wave 2 Policy v7 (ArkLib@08dd9464, Lean 4.36.0). Target ReedSolomon.Folded.frs_curve_mcaError_le matches enrolled statement_hash 50c48038c2421f4e0e245abe9bf99b3bd24a2df1c8efb346b5c711d34af26f25 with axioms ['Classical.choice', 'Quot.sound', 'propext'] and 0 self-defs in statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formal proof, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet, closing enrolled Wave 2 milestone lxyyz26-frs-curve-mca."
+  },
+  "limitations": "Requires a primitive generator ω of F×, an admissible folding domain with s·|ι| < |F|, and folding parameter s > 4ℓt^2 for integer ℓ ≥ 1 and t > 0; proves the (ℓnt + 3ℓ^2t^3)/|F| bound via b' = ℓn + 1 curve decodability."
+}
